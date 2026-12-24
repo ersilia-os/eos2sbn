@@ -1,0 +1,54 @@
+{
+  "eos_id": "eos2sbn",
+  "slug": "cc-signaturizer-3d-a",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "The values it learned are predictions of other models (type III signatures), not measurements. They most likely come from release 2021_07 of the Chemical Checker; the files online are a newer release, from July and August 2026, so they are not the ones used.",
+  "licence_note": "The Chemical Checker gives no licence for its data, hence NOASSERTION. It combines many sources, some with non-commercial terms, such as DrugBank.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "chemical-checker-sign3-a",
+      "status": "pointer",
+      "dataset_role": "supervised-pretraining",
+      "dataset": "Chemical Checker type III signatures, most likely release 2021_07, spaces A1 to A5 (chemistry)",
+      "n_compounds": 998186,
+      "label_type": "continuous",
+      "label_rule": "Chemical Checker type III signature, 128 values per space",
+      "label_origin": "predicted",
+      "reason_code": "public_dataset",
+      "reason": "Public files, five of 0.9 GB each, so they are linked.",
+      "dataset_url": "https://chemicalchecker.com/downloads/signature3",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "Paper (PMC11186078): Uni-Mol fine-tuned on one 3D conformer per molecule to reproduce the 128 values of each signature, for about 1 million molecules. The download page lists A1_sign3.h5 to A5_sign3.h5 (checked 2026-12-24). The checkpoints store 29,725 batches of 32, about 951,000 training molecules. The example outputs of A1, A2 and A5 agree with the authors' signaturizers of release 2021_07, and A1 and A5 do not agree with release 2020_02 (comparison of 2026-12-24).",
+      "confidence": "medium",
+      "note": "The files list molecules by InChIKey, without SMILES, and now hold more molecules than the model saw. The conformers were not published. About 95% of the molecules trained the model."
+    },
+    {
+      "name": "unimol-molecular-pretraining",
+      "status": "pointer",
+      "dataset_role": "self-supervised-pretraining",
+      "dataset": "Uni-Mol molecular pretraining set (Zhou et al., 2022; file ligands.tar.gz, June 2022): molecules from ZINC15, ChEMBL and a commercial database, releases not stated",
+      "n_compounds": 19000000,
+      "reason_code": "too_large",
+      "reason": "123.2 GB compressed (114.76 GB in the authors' README, which counts in GiB). It holds about 209 million RDKit conformations, 11 per molecule. The same archive has the list of SMILES (clean_smi.csv.gz), according to its Readme.",
+      "dataset_url": "https://github.com/deepmodeling/Uni-Mol/tree/main/unimol",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "copied_from": "eos39co",
+      "evidence": "The checkpoint A1_split3.pt names mol_pre_no_h_220816.pt as its starting weights, the Uni-Mol weights without hydrogens.",
+      "confidence": "medium",
+      "note": "Pretraining of the Uni-Mol weights this model was fine-tuned from; no labels. The authors of Uni-Mol do not name the file each checkpoint was trained on, so this is most likely, not confirmed."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
